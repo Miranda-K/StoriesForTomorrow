@@ -1,0 +1,270 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #355068;
+    background-image: url('texture.png'); /* Add the texture image */
+    background-repeat: repeat; /* Repeat the image to cover the entire screen */
+    background-size: 50% auto; /* Each image takes up 50% of the screen width */
+    font-family: 'Obra Letra', serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh; /* Ensure body takes at least the full viewport height */
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+    padding: 20px 0; /* Add padding to top and bottom */
+    position: relative; /* Ensure content stays above the background */
+    z-index: 1; /* Ensure content is above the background */
+}
+
+.title {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-family: Arial, sans-serif;
+    font-weight: 300;
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.subtext {
+    font-family: Arial, sans-serif;
+    font-weight: 20;
+    font-size: 1.5rem;
+    color: white;
+    line-height: 1.6;
+    margin-top: 100px;
+    margin-left: 100px;
+    margin-right: 100px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 35px; /* gap between buttons */
+    padding: 25px;
+}
+
+/* Button Styles */
+.button {
+    background-color: #ffffff; /* Default background color */
+    border: none;
+    border-radius: 25px; /* Rounded edges */
+    width: 250px; /* Button width */
+    height: 250px; /* Button height */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align content to the top */
+    cursor: pointer;
+    transition: all 0.3s ease; /* Smooth transition for all properties */
+    position: relative; /* Ensure buttons are above the background */
+    z-index: 2; /* Ensure buttons are above the background */
+    padding-top: 30px; /* 10px padding at the top */
+    overflow: hidden; /* Ensure images don't overflow */
+}
+
+/* Image Styles */
+.button img {
+    max-height: 230px; /* Constrain image height to 90% of the button */
+    width: auto; /* Let the width scale proportionally */
+    border-radius: 15px; /* Slightly rounded edges for the image */
+    object-fit: contain; /* Ensure the image fits within the button */
+}
+
+.button:hover {
+    transform: scale(1.05); /* Grow by 5px (2% scale) */
+}
+
+
+
+/* Page 1 */
+/* Return Home Link */
+.return-home {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    z-index: 10; /* Ensure it's above other elements */
+}
+
+.return-home:hover {
+    opacity: 0.8; /* Slightly fade on hover */
+}
+
+/* Centered Image */
+.centered-frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto; /* 30px margin */
+    max-width: calc(100% - 20px); /* Image width determines padding */
+    height: calc(100vh - 100px); /* Full height minus margins and link */
+}
+
+.frame-image {
+    width: 100%; /* Image width determines padding */
+    height: auto;
+    border-radius: 25px; /* Rounded corners like the buttons */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Optional: Add a shadow */
+}
+
+/* Content Inside the Frame */
+.frame-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Title and Subtitle */
+.text-content {
+    text-align: center;
+    margin-top: 80px;
+    margin-bottom: 0px;
+    max-width: 90%; /* Add horizontal margins */
+    text-shadow: 2px 2px 2px rgb(20 20 20 / 0.6);
+}
+
+.title {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    color: white;
+    line-height: 1.6;
+    max-width: 90%; /* Add horizontal margins */
+    margin: 0 auto; /* Center the subtitle */
+}
+
+/* Main Image (Centered, Bottom-Aligned) */
+.main-image {
+    max-height: 60%;
+    width: auto;
+    margin-bottom: 65px;
+}
+
+/* Speech Bubble Image */
+.speech-bubble {
+    position: absolute;
+    left: 1%;
+    top: 40%;
+    max-width: 42%;
+    height: auto;
+    opacity: 0.7;
+}
+
+/* Buttons on the Right */
+.buttons-right {
+    position: absolute;
+    right: 5%;
+    bottom: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 30%; /* Adjust width as needed */
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2x2 grid */
+    gap: 10px;
+}
+
+.question-button, .ask-more-button {
+    background-color: rgba(255, 255, 255, 0.5); /* 0.2 opacity white fill */
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    color: #121212; /* Dark grey text */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.question-button:hover, .ask-more-button:hover {
+    background-color: rgba(255, 255, 255, 0.6); /* Slightly lighter on hover */
+}
+
+.ask-more-button {
+    width: 100%; /* Span the width of the grid */
+    grid-column: span 2; /* Span both columns */
+}
+
+/* Text Box Container */
+.text-box-container {
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+    position: relative; /* Ensure it drops below the buttons */
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border: 2px solid #555;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5);
+    resize: none;
+}
+
+textarea::placeholder {
+    color: #aaa;
+}
+
+
+
+/* Position the AI response container within the frame */
+.ai-response-frame {
+    position: absolute; /* Allow flexible positioning inside the frame */
+    top: 64%; /* Center vertically */
+    left: 4%; /* Adjust to place it on the left */
+    transform: translateY(-50%); /* Align vertically */
+    width: 30%; /* Adjust width as needed */
+    background:transparent; /* Semi-transparent background */
+    border-radius: 8px; /* Rounded corners */
+    padding: 16px; /* Padding for the text */
+    font-family: 'Arial', sans-serif; /* Match the font */
+    font-size: 16px;
+    z-index: 10; /* Ensure it's above other content */
+    overflow-y: auto; /* Allow scrolling if content overflows */
+    max-height: 50%; /* Limit height */
+}
+
+/* Style individual AI responses */
+.ai-response {
+    margin-bottom: 8px;
+}

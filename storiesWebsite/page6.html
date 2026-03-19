@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 3</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Obra+Letra&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Return Home Link -->
+        <a href="index.html" class="return-home">⬅ Return Home</a>
+
+        <!-- Centered Image -->
+        <div class="centered-frame">
+            <img src="background6.jpg" alt="Background Frame" class="frame-image">
+            <!-- Content Inside the Frame -->
+            <div class="frame-content">
+                <!-- Title and Subtitle -->
+                <div class="text-content">
+                    <h1 class="title">Mary G. Ross</h1>
+                    <p class="subtitle">Mary G. Ross was the first known Native American female engineer. She helped design interplanetary travel concepts for NASA, and paved the way for future space exploration. Click to find out more about her trailblazing journey!
+                    </p>
+                </div>,
+
+                <!-- Image 1 (Centered, Bottom-Aligned) -->
+                <img src="image6.png" alt="Mary G. Ross" class="main-image">
+
+                <!-- Speech Bubble Image (Left of Image 1) -->
+                <img src="speechBubble.png" alt="Speech Bubble" class="speech-bubble">
+
+                <!-- Buttons on the Left -->
+                <div class="buttons-right">
+                    <div class="button-grid">
+                        <button class="question-button">Tell me about your story.</button>
+                        <button class="question-button">What inspired your work?</button>
+                        <button class="question-button">What challenges did you face?</button>
+                        <button class="question-button">What advice do you have for the next generation?</button>
+                    </div>
+                    <button class="ask-more-button" id="ask-more">Ask more questions:</button>
+                    <div class="text-box-container" id="text-box-container">
+                        <textarea id="question-input" placeholder="Type your question here..."></textarea>
+                    </div>
+                </div>
+                <div class="ai-response-frame">
+                    <div id="ai-response-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script>
+        // Ensure DOM elements exist when the page is fully loaded
+        document.addEventListener("DOMContentLoaded", () => {
+   
+           const askMoreButton = document.getElementById("ask-more");
+           const textBoxContainer = document.getElementById("text-box-container");
+           const questionInput = document.getElementById("question-input");
+           const responseContainer = document.getElementById("ai-response-container");
+   
+           console.log({ askMoreButton, textBoxContainer, questionInput });
+   
+           responseContainer.innerHTML = "<p>Hi there, ask me anything!</p>";
+   
+           // Toggle text box visibility on button click
+           askMoreButton.addEventListener("click", () => {
+               textBoxContainer.style.display = textBoxContainer.style.display === "block" ? "none" : "block";
+           });
+           // Adding button event listener
+           const questionButtons = document.querySelectorAll(".question-button");
+   
+           questionButtons.forEach((button) => {
+               button.addEventListener("click", async () => {
+                   const question = button.textContent; // Get the button's text as the question
+                   responseContainer.innerHTML = "Thinking..."; // Show loading message
+                   
+                   const answer = await getAIResponse(question); // Get AI response
+   
+                   // Display the response
+                   responseContainer.innerHTML = `<p>${answer}</p>`;
+               });
+           });
+   
+           // Function to fetch AI response from the server (proxy API)
+           async function getAIResponse(question) {
+               console.log("Sending request to server with question:", question);
+   
+               const prompt = `You are Mary G. Ross. Answer the following question in first person (keep response word count under 80 words): ${question}`;
+   
+               try {
+                   const response = await fetch("http://localhost:4000/api/openai", {
+                       method: "POST",
+                       headers: {
+                           "Content-Type": "application/json"
+                       },
+                       body: JSON.stringify({
+                           prompt: prompt,
+                           max_tokens: 150, // Adjust as needed
+                           model: "gpt-4-0613" // Use the appropriate model
+                       })
+                   });
+   
+                   console.log("Response received:", response);
+   
+                   if (!response.ok) {
+                       // Handle non-200 responses (e.g., 500 or other errors)
+                       throw new Error(`Server error: ${response.statusText}`);
+                   }
+   
+                   const data = await response.json();
+                   console.log("AI Response:", data);
+   
+                   // Access the AI response content
+                   const aiMessage = data.choices[0]?.message?.content || "No response from AI.";
+                   return aiMessage;
+               } catch (error) {
+                   console.error("Error fetching AI response:", error);
+                   return "Sorry, an error occurred.";
+               }
+           }
+   
+           // Handle Enter key press in the text box
+           questionInput.addEventListener("keydown", async (event) => {
+               if (event.key === "Enter") {
+                   event.preventDefault(); // Prevent newline in textarea
+                   const question = questionInput.value.trim();
+                   questionInput.value = ""; // Clear the input
+   
+                   if (question) {
+                       responseContainer.innerHTML = "Thinking..."; // Show a loading message
+   
+                       // Get the AI response
+                       const answer = await getAIResponse(question);
+   
+                       // Display the response
+                       responseContainer.innerHTML = `<p>${answer}</p>`;
+                   }
+               }
+           });
+       });
+           
+       </script>    
+       <script src="script.js"></script>
+</body>
+</html>
